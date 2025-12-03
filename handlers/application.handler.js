@@ -9,11 +9,11 @@ exports.submit = async (req, res) => {
     const user = req.user;
     const { body, files } = req;
 
-    // Convert personalDetails & questionnaire to JS objects
+
     let personalDetails = body.personalDetails;
     let questionnaire = body.questionnaire;
 
-    // If frontend sends them as JSON strings, parse them:
+ 
     if (typeof personalDetails === "string") {
       personalDetails = JSON.parse(personalDetails);
     }
@@ -21,7 +21,7 @@ exports.submit = async (req, res) => {
       questionnaire = JSON.parse(questionnaire);
     }
 
-    // Save application in DB
+    
     const application = await Application.create({
   userId: user._id,
   personalDetails,
@@ -35,10 +35,9 @@ exports.submit = async (req, res) => {
 });
 
 
-    // Run the orchestrator: (KYC → delete files → Risk)
+   
     const result = await orchestrator.process(application);
 
-    // Return orchestrator result (KYC_FAILED or KYC_SUCCESS + score)
     return res.json(result);
 
   } catch (err) {

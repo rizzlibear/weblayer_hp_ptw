@@ -8,7 +8,7 @@ exports.register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
 
-    // Check required fields
+ 
     if (!name || !email || !password) {
       return res.status(400).json({
         status: "ERROR",
@@ -16,7 +16,7 @@ exports.register = async (req, res) => {
       });
     }
 
-    // Check if user already exists
+   
     const existing = await User.findOne({ email });
     if (existing) {
       return res.status(400).json({
@@ -25,11 +25,11 @@ exports.register = async (req, res) => {
       });
     }
 
-    // Hash password
+   
     const salt = await bcrypt.genSalt(10);
     const passwordHash = await bcrypt.hash(password, salt);
 
-    // Create user
+   
     await User.create({
       name,
       email,

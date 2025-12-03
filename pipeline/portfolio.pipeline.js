@@ -9,10 +9,10 @@ exports.run = async (riskScore, personalDetails, questionnaire) => {
       questionnaire,
     };
 
-    // FastAPI portfolio model call
+    
     const response = await axios.post("http://localhost:5003/portfolio", input);
 
-    // Expected: { basket: [...] }
+ 
     return response.data;
 
   } catch (err) {

@@ -5,11 +5,11 @@ exports.run = async (application) => {
   try {
     const form = new FormData();
 
-    // 1️⃣ Add JSON fields (must be strings)
+    
     form.append("personalDetails", JSON.stringify(application.personalDetails));
     form.append("questionnaire", JSON.stringify(application.questionnaire));
 
-    // 2️⃣ Add raw document buffers (multer.memoryStorage())
+   
     if (application.documents?.aadhar) {
       form.append("aadhar", application.documents.aadhar.buffer, {
         filename: application.documents.aadhar.originalname || "aadhar",
@@ -31,14 +31,13 @@ exports.run = async (application) => {
       });
     }
 
-    // 3️⃣ Axios call with form-data headers
     const response = await axios.post(
       "http://localhost:5001/kyc",
       form,
       { headers: form.getHeaders() }
     );
 
-    return response.data; // FULL MASTER JSON
+    return response.data; 
 
   } catch (err) {
     console.error("KYC Pipeline Error:", err.message);

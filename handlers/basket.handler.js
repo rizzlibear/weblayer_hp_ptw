@@ -9,7 +9,7 @@ exports.generateBasket = async (req, res) => {
     const userId = req.user._id;
     const { applicationId } = req.body;
 
-    // Fetch application with riskScore
+
     const app = await Application.findById(applicationId);
     if (!app || app.userId.toString() !== userId.toString()) {
       return res.status(404).json({ status: "ERROR", message: "Application not found" });
@@ -19,14 +19,14 @@ exports.generateBasket = async (req, res) => {
       return res.status(400).json({ status: "ERROR", message: "Risk score not available yet" });
     }
 
-    // Run the portfolio model
+   
     const result = await portfolioPipeline.run(
       app.riskScore,
       app.personalDetails,
       app.questionnaire
     );
 
-    // Save to DB
+   
     const basket = await StockBasket.create({
       userId,
       applicationId,

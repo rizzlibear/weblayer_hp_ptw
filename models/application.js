@@ -11,12 +11,12 @@ const ApplicationSchema = new mongoose.Schema(
 
     personalDetails: {
       type: Object,
-      required: true,    // e.g., name, age, address, income
+      required: true,    
     },
 
     questionnaire: {
       type: Object,
-      required: true,    // your risk questions form
+      required: true,    
     },
 
     documents: {

@@ -9,13 +9,11 @@ exports.process = async (application) => {
     // -------------------- 🔵 STEP 1: RUN KYC PIPELINE --------------------
     const kycResponse = await kycPipeline.run(application);
 
-    // Extract ML input BEFORE encryption
     const mlInput = kycResponse?.ml_model_input || null;
 
-    // Encrypt the entire master KYC JSON
+   
     const encryptedMasterJson = encrypt(JSON.stringify(kycResponse));
 
-    // Determine success / failure from master_verification JSON
     const overallStatus =
       kycResponse?.master_verification?.verification_status?.overall_status;
 
@@ -29,8 +27,8 @@ exports.process = async (application) => {
           verifiedAt: new Date(),
         },
         kycMasterJsonEncrypted: encryptedMasterJson,
-        mlModelInput: mlInput,   // Store ML input even on failure
-        documents: {},           // No file paths (buffers auto-delete)
+        mlModelInput: mlInput, 
+        documents: {},           
       });
 
       return {
@@ -48,11 +46,11 @@ exports.process = async (application) => {
         verifiedAt: new Date(),
       },
       kycMasterJsonEncrypted: encryptedMasterJson,
-      mlModelInput: mlInput,     // Keep plain ML input for risk model
-      documents: {},             // No more file paths
+      mlModelInput: mlInput,    
+      documents: {},            
     });
 
-    // Prepare for risk pipeline
+    
     application.kycResult = {
       success: true,
       reason: null,
@@ -60,10 +58,10 @@ exports.process = async (application) => {
     };
     application.mlModelInput = mlInput;
 
-    // -------------------- 🟠 STEP 4: RUN RISK PIPELINE --------------------
+   
     const risk = await riskPipeline.run(application);
 
-    // Save risk score
+   
     await Application.findByIdAndUpdate(application._id, {
       status: "RISK_COMPLETED",
       riskScore: risk.score,
